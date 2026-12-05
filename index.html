@@ -68,7 +68,6 @@
   <div id="results" class="grid"></div>
 
   <script>
-    // ВСТАВЬТЕ СЮДА ТОКЕН ОТ KODIK ВНУТРИ КАВЫЧЕК, КОГДА ПОЛУЧИТЕ ЕГО:
     const KODIK_TOKEN = "";
 
     const tg = window.Telegram?.WebApp;
@@ -123,7 +122,7 @@
       status.style.display = "block";
       status.textContent = "Поиск в AniLibria...";
       try {
-        const list = await apiGet(`/api/v1/app/search/releases?query=${encodeURIComponent(q)}`);
+        const list = await apiGet("/api/v1/app/search/releases?query=" + encodeURIComponent(q));
         if (!list || !list.length) { status.textContent = "Ничего не найдено"; return; }
         status.style.display = "none";
         list.forEach(item => {
@@ -153,7 +152,8 @@
       status.style.display = "block";
       status.textContent = "Поиск в Kodik...";
       try {
-        const res = await fetch(`https://kodikapi.com{encodeURIComponent(KODIK_TOKEN)}&title=${encodeURIComponent(q)}&with_material_data=true`);
+        const url = "https://kodikapi.com" + encodeURIComponent(KODIK_TOKEN) + "&title=" + encodeURIComponent(q) + "&with_material_data=true";
+        const res = await fetch(url);
         const data = await res.json();
         const list = data.results || [];
         if (!list.length) { status.textContent = "Ничего не найдено"; return; }
@@ -161,7 +161,7 @@
         list.forEach(item => {
           const poster = item.material_data?.poster_url || "";
           const title = item.title || item.title_orig || "Без названия";
-          const tr = item.translation?.title ? `Озвучка: ${item.translation.title}` : "";
+          const tr = item.translation?.title ? "Озвучка: " + item.translation.title : "";
           const card = document.createElement("div");
           card.className = "card";
           card.innerHTML = `<img src="${poster}" loading="lazy"><div class="card-info"><div class="card-title">${title}</div><div class="card-sub">${tr}</div></div>`;
@@ -192,7 +192,7 @@
       status.style.display = "block";
       status.textContent = "Загрузка серий...";
       try {
-const data = await apiGet(/api/v1/anime/releases/${id});
+        const data = await apiGet("/api/v1/anime/releases/" + id);
 status.style.display = "none";
 document.getElementById("playerView").style.display = "flex";
 document.getElementById("mediaTitle").textContent = data.name?.main || "";
